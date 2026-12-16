@@ -87,7 +87,7 @@ async function say(t) {
       "position:fixed;bottom:0;left:0;width:100%;background:#102735;color:white;font:23px/1.4 Segoe UI;text-align:center;padding:21px 45px;border-top:4px solid #39bca5;pointer-events:none";
     cap.textContent = t;
   }, t);
-  await p.waitForTimeout(7700);
+  await p.waitForTimeout(8300);
 }
 async function sample(s, name, source) {
   await click("Playground");
@@ -95,7 +95,7 @@ async function sample(s, name, source) {
   await click(s);
   await p
     .locator("[name=name]")
-    .fill(name + " " + String(Date.now()).slice(-5));
+    .fill(film ? name : name + " " + String(Date.now()).slice(-5));
   await p.locator("[name=source]").selectOption(source);
 }
 const submit = async (t) => {
@@ -236,7 +236,7 @@ try {
   await see("offline-v2");
   await shot("evaluation");
   await say(
-    "The benchmark reads saved runs. It separates classification from event routing and checks known fields.",
+    "The benchmark covers 63 cases and seven evidence fields. Compare the direct model contribution with final accuracy.",
   );
   await say(
     "Look at Hot recall first. A missed sale can be more costly than an extra review.",
@@ -247,12 +247,13 @@ try {
   await click("Overview");
   await see("Qualification mix");
   await say(
-    "FastAPI controls actions and SQLite commits them together. A configured local model can supply quoted evidence.",
+    "FastAPI controls actions. SQLite and PostgreSQL both passed the workflow tests, including STOP during inference.",
   );
   await say(
-    "Next steps include verified channel identities, real calendar permissions and calibration against customer outcomes.",
+    "Signed Instagram intake and Google Meet are opt-in. Both need verification with real provider accounts before launch.",
   );
   if (!film) {
+    await p.locator("output").waitFor({ state: "hidden" });
     await p.setViewportSize({ width: 390, height: 844 });
     for (let i = 0; i < 6; i++) {
       await p.locator("aside button").nth(i).click();
