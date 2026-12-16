@@ -1,0 +1,23 @@
+flowchart TD
+ A[Instagram DM / comment / form] --> C[Validate and normalise]
+ B[Website form] --> C
+ C --> D[Event ledger and identity lookup]
+ D --> E[Consent and sensitive content]
+ E -->|safe| F[Ollama or offline rules]
+ F --> G[Schema and evidence verification]
+ G --> H[SQLite CRM and score]
+ E -->|blocked| H
+ H --> I{Policy and confidence}
+ I -->|Hot| J[Slot offer and booking]
+ I -->|Warm| K[Questions and reminder]
+ I -->|Cold| L[Park]
+ I -->|sensitive or low| M[Human review]
+ I -->|stop| N[Suppress]
+ K -->|reply| C
+ J -->|selection| C
+ M --> O[Feedback export]
+ F -->|retry exhausted| M
+ H -->|failure| P[Recovery database]
+ P -->|manual replay| D
+ H --> Q[Local traces]
+ O --> Q

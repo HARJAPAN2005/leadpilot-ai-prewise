@@ -1,0 +1,12 @@
+services:
+  pilot:
+    build: .
+    ports: ["127.0.0.1:8126:8126"]
+    volumes: ["crm:/data"]
+    environment:
+      ADMIN_KEY: ${ADMIN_KEY:-}
+      WEBHOOK_KEY: ${WEBHOOK_KEY:-}
+      MODEL: ${MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+volumes:
+  crm: {}

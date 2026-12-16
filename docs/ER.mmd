@@ -1,0 +1,15 @@
+erDiagram
+ LEADS ||--o{ IDENTITIES : resolves
+ LEADS ||--o{ EVENTS : processes
+ LEADS ||--o| MEETINGS : reserves
+ LEADS { text id PK
+ text body }
+ IDENTITIES { text identity PK
+ text lead FK }
+ EVENTS { text event PK
+ text lead FK }
+ MEETINGS { text slot PK
+ text lead FK }
+ ERRORS { text id PK
+ text payload
+ text info }
