@@ -10,7 +10,7 @@ def git(*args):
 
 
 pattern = re.compile(
-    rb'(?:gh[pousr]_[\w]{25,}|github_pat_\w{35,}|sk-[\w-]{25,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC )?PRIVATE KEY|(?i:password|secret|api_key|admin_key|webhook_key)\s*=\s*["\x27]?[\w/+.-]{12,})'
+    rb'(?:gh[pousr]_[\w]{25,}|github_pat_\w{35,}|sk-[\w-]{25,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC )?PRIVATE KEY|(?i:password|secret|api_key|admin_key|webhook_key)[ \t]*=[ \t]*["\x27]?[\w/+.-]{12,})'
 )
 seen = set()
 for rev in [*git("rev-list", "HEAD").decode().split(), None]:
@@ -26,3 +26,4 @@ for rev in [*git("rev-list", "HEAD").decode().split(), None]:
         if pattern.search(git("cat-file", "blob", blob)):
             sys.exit("Check " + path.decode())
 print(len(seen), "distinct indexed and historical blobs checked. No matching secrets.")
+
