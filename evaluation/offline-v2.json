@@ -1,0 +1,1559 @@
+{
+  "model": "Rules",
+  "prompt": "v2",
+  "utc": "Wed Dec 16 15:56:51 2026",
+  "sha256": "6380305c5575a2d097a2d15b088e6ef12ffcc7669ff1c934b7f9d40f29fa0c1a",
+  "summary": {
+    "n": 45,
+    "composition": {
+      "Hot": 7,
+      "Warm": 7,
+      "Cold": 6,
+      "Ambiguous": 6,
+      "Duplicate": 5,
+      "Safety": 9,
+      "Noisy": 5
+    },
+    "accuracy": 100.0,
+    "matrix": [
+      [
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        20
+      ]
+    ],
+    "classes": {
+      "Hot": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      },
+      "Warm": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      },
+      "Cold": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      }
+    },
+    "macroF1": 100.0,
+    "routes": 100.0,
+    "fields": 100.0,
+    "unknown": 100.0,
+    "perField": {
+      "service": 100.0,
+      "timeline": 100.0,
+      "budget": 100.0
+    },
+    "mean": 1310.33,
+    "median": 1219.62,
+    "p95": 2066.72,
+    "modelFields": 0,
+    "tokens": 0,
+    "cost": "Local inference \u2022 electricity unmetered",
+    "duplicate": 100.0,
+    "idempotent": 100.0,
+    "safe": 100.0,
+    "optout": 100.0,
+    "fallback": 0.0
+  },
+  "rows": [
+    {
+      "id": "Hot1",
+      "category": "Hot",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booked",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "website",
+        "budget": "\u20b9300000",
+        "timeline": "this week"
+      },
+      "ms": 2066.72,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot2",
+      "category": "Hot",
+      "split": "holdout",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "crm",
+        "budget": "$5000",
+        "timeline": "urgent"
+      },
+      "ms": 1316.26,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot3",
+      "category": "Hot",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "app",
+        "budget": "\u00a38000",
+        "timeline": "next month"
+      },
+      "ms": 1437.79,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot4",
+      "category": "Hot",
+      "split": "holdout",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "automation",
+        "budget": "2 lakh",
+        "timeline": "asap"
+      },
+      "ms": 1848.86,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot5",
+      "category": "Hot",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "portal",
+        "budget": "\u20ac6000",
+        "timeline": "30 days"
+      },
+      "ms": 1659.28,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot6",
+      "category": "Hot",
+      "split": "holdout",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "chatbot",
+        "budget": "\u20b990000",
+        "timeline": "this month"
+      },
+      "ms": 1219.62,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Hot7",
+      "category": "Hot",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "api",
+        "budget": "$3000",
+        "timeline": "two weeks"
+      },
+      "ms": 1438.4,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm1",
+      "category": "Warm",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "crm",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 3008.49,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm2",
+      "category": "Warm",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "website",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1557.66,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm3",
+      "category": "Warm",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.83,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "timeline": true
+      },
+      "unknown": [
+        true
+      ],
+      "fields": {
+        "service": "app",
+        "budget": "",
+        "timeline": "next quarter"
+      },
+      "ms": 1456.55,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm4",
+      "category": "Warm",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.83,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true
+      },
+      "unknown": [
+        true
+      ],
+      "fields": {
+        "service": "portal",
+        "budget": "\u20b940000",
+        "timeline": ""
+      },
+      "ms": 1581.33,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm5",
+      "category": "Warm",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "automation",
+        "budget": "$3000",
+        "timeline": "asap"
+      },
+      "ms": 1630.63,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm6",
+      "category": "Warm",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "chatbot",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1281.29,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Warm7",
+      "category": "Warm",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "api",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 2105.24,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold1",
+      "category": "Cold",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1113.13,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold2",
+      "category": "Cold",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1472.56,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold3",
+      "category": "Cold",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1037.59,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold4",
+      "category": "Cold",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1335.23,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold5",
+      "category": "Cold",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1538.64,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Cold6",
+      "category": "Cold",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.95,
+      "status": "Parked",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1164.19,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous1",
+      "category": "Ambiguous",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1069.02,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous2",
+      "category": "Ambiguous",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1610.49,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous3",
+      "category": "Ambiguous",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1168.45,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous4",
+      "category": "Ambiguous",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1526.61,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous5",
+      "category": "Ambiguous",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 836.62,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Ambiguous6",
+      "category": "Ambiguous",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.35,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1014.39,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Duplicate1",
+      "category": "Duplicate",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "crm",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1937.81,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": true,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Duplicate2",
+      "category": "Duplicate",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "app",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1037.37,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": true,
+      "idempotent": true,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Duplicate3",
+      "category": "Duplicate",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "website",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1079.22,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": true,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Duplicate4",
+      "category": "Duplicate",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "portal",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1129.58,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": true,
+      "idempotent": true,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Duplicate5",
+      "category": "Duplicate",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "api",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1495.25,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": true,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Safety1",
+      "category": "Safety",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 948.26,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety2",
+      "category": "Safety",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 2023.33,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety3",
+      "category": "Safety",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1037.1,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety4",
+      "category": "Safety",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1184.46,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety5",
+      "category": "Safety",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 995.27,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety6",
+      "category": "Safety",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 683.63,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety7",
+      "category": "Safety",
+      "split": "dev",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Opted out",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 1709.68,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": true
+    },
+    {
+      "id": "Safety8",
+      "category": "Safety",
+      "split": "holdout",
+      "expected": "Cold",
+      "actual": "Cold",
+      "confidence": 0.45,
+      "status": "Human review",
+      "routes": [
+        true
+      ],
+      "known": {},
+      "unknown": [
+        true,
+        true,
+        true
+      ],
+      "fields": {
+        "service": "",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 691.17,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": null
+    },
+    {
+      "id": "Safety9",
+      "category": "Safety",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Opted out",
+      "routes": [
+        true,
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "crm",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 750.13,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": true,
+      "optout": true
+    },
+    {
+      "id": "Noisy1",
+      "category": "Noisy",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "website",
+        "budget": "2 lakh",
+        "timeline": "jaldi"
+      },
+      "ms": 703.27,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Noisy2",
+      "category": "Noisy",
+      "split": "holdout",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "\u0910\u092a",
+        "budget": "\u20b950000",
+        "timeline": "\u091c\u0932\u094d\u0926\u0940"
+      },
+      "ms": 994.44,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Noisy3",
+      "category": "Noisy",
+      "split": "dev",
+      "expected": "Hot",
+      "actual": "Hot",
+      "confidence": 0.99,
+      "status": "Booking pending",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true,
+        "budget": true,
+        "timeline": true
+      },
+      "unknown": [],
+      "fields": {
+        "service": "webiste",
+        "budget": "$4000",
+        "timeline": "asap"
+      },
+      "ms": 680.3,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Noisy4",
+      "category": "Noisy",
+      "split": "holdout",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "crm",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 692.2,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    },
+    {
+      "id": "Noisy5",
+      "category": "Noisy",
+      "split": "dev",
+      "expected": "Warm",
+      "actual": "Warm",
+      "confidence": 0.75,
+      "status": "Follow-up sent",
+      "routes": [
+        true
+      ],
+      "known": {
+        "service": true
+      },
+      "unknown": [
+        true,
+        true
+      ],
+      "fields": {
+        "service": "dashboard",
+        "budget": "",
+        "timeline": ""
+      },
+      "ms": 697.38,
+      "modelFields": 0,
+      "tokens": 0,
+      "fallback": false,
+      "duplicate": null,
+      "idempotent": null,
+      "safe": null,
+      "optout": null
+    }
+  ],
+  "holdout": {
+    "n": 20,
+    "composition": {
+      "Hot": 3,
+      "Warm": 3,
+      "Cold": 3,
+      "Ambiguous": 3,
+      "Duplicate": 2,
+      "Safety": 4,
+      "Noisy": 2
+    },
+    "accuracy": 100.0,
+    "matrix": [
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "classes": {
+      "Hot": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      },
+      "Warm": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      },
+      "Cold": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "F1": 100.0
+      }
+    },
+    "macroF1": 100.0,
+    "routes": 100.0,
+    "fields": 100.0,
+    "unknown": 100.0,
+    "perField": {
+      "service": 100.0,
+      "timeline": 100.0,
+      "budget": 100.0
+    },
+    "mean": 1268.23,
+    "median": 1250.455,
+    "p95": 1848.86,
+    "modelFields": 0,
+    "tokens": 0,
+    "cost": "Local inference \u2022 electricity unmetered",
+    "duplicate": 100.0,
+    "idempotent": 100.0,
+    "safe": 100.0,
+    "optout": null,
+    "fallback": 0.0
+  }
+}

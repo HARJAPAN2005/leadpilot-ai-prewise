@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "lucide-static": "1.93.0",
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
