@@ -1,0 +1,10 @@
+.tmp/
+.venv/
+*.db*
+.env
+__pycache__/
+.coverage
+.*cache/
+*.zip
+node_modules/
+dist/
