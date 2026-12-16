@@ -5,20 +5,44 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 3s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.10'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt && pip check
       - run: npm ci && npx tsc && node build.mjs
-      - run: python -m pytest -q --cov=workflow --cov=qualification --cov=main --cov-fail-under=85
+      - name: SQLite regression
+        run: python -m pytest -q --cov=workflow --cov=qualification --cov=main --cov=instagram --cov=calendar_adapter --cov=telemetry --cov-fail-under=85
+      - name: PostgreSQL regression
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres@127.0.0.1:5432/postgres
+        run: python -m pytest -q --cov=workflow --cov=qualification --cov=main --cov=storage --cov=instagram --cov=calendar_adapter --cov=telemetry --cov-fail-under=85
       - run: python evaluate.py
-      - run: |
+      - name: Chrome journeys
+        run: |
+          python seed.py
           python -m uvicorn main:app --port 8126 &
           sleep 4
           node demo/run.mjs
-
+          node demo/controls.mjs
+      - name: Build and smoke test container
+        run: |
+          docker build -t leadpilot .
+          docker run -d --name pilot-test -v pilot-test:/data -p 127.0.0.1:8140:8126 leadpilot
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8140/state -o /dev/null
+          docker exec pilot-test python seed.py
+          curl -fsS http://127.0.0.1:8140/state | python -c 'import sys,json; assert len(json.load(sys.stdin)["leads"])==28'
