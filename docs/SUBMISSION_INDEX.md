@@ -14,7 +14,7 @@ Prewise · AI Engineer (AI Workflows) · Agentic AI Lead Automation
 | 03 · Scoring rubric | Evidence, partial credit and review threshold |
 | 04 · Evaluation report | Frozen labels, live comparison and error analysis |
 | 05 · Mini PRD | Users, acceptance targets and risks |
-| 06 · Demo video | 4 min 06 s captioned recording of four journeys |
+| 06 · Demo video | 4 min 05 s captioned recording of four journeys |
 | 07 · Reflection | Lessons, costs and limitations |
 | 08 · QA report | Regression evidence and verification bounds |
 

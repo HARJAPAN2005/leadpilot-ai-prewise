@@ -15,7 +15,7 @@ Windows · Python 3.10.11 · Node 24.19 · Chrome · synthetic fixtures
 | docker compose config --quiet | Configuration accepted. GitHub Linux built, started and seeded the container |
 | node demo/run.mjs | Chrome journey and six mobile page checks passed |
 | node demo/run.mjs --film | Captions recorded over real browser interactions |
-| FFmpeg and FFprobe | H.264, 1440 × 960, 1,228 frames, 245.6 seconds |
+| FFmpeg and FFprobe | H.264, 1440 × 960, 1,224 frames, 244.8 seconds |
 | python scripts/scan.py | Indexed and historical blobs checked for known credential patterns |
 
 The additional node demo/controls.mjs run tested exports, channel merging, chart filters, history and keyboard navigation, plus 30 page-width assertions across five viewports.
