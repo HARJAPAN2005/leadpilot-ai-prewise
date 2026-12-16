@@ -1,3 +1,4 @@
+import os
 import time
 
 from workflow import Event, process
@@ -30,15 +31,59 @@ examples = [
     "Complaint about an invoice",
     "Need CRM",
 ]
+names += [
+    "Neha Suri",
+    "Ravi Shah",
+    "Sara Ali",
+    "Rehan Jain",
+    "Priya Gill",
+    "Kiran Singh",
+    "Amar Bose",
+    "Jas Roy",
+    "Zain Shah",
+    "Mira Sen",
+    "Noor Sharma",
+    "Esha Dev",
+    "Aarav Das",
+    "Nikhil Gupta",
+    "Rohan Bali",
+    "Avi Kaur",
+]
+examples += [
+    "Founder need API $4000 urgent",
+    "Need dashboard",
+    "Job vacancy",
+    "Need website",
+    "Need CRM $5000",
+    "Just browsing",
+    "Owner want chatbot ₹40000 urgent",
+    "Need app",
+    "Owner need portal €3000 this month",
+    "Student project",
+    "Need CRM",
+    "Can a human help?",
+    "Buy followers",
+    "Need website",
+    "Founder need app $3000 urgent",
+    "Need a quote for API",
+]
 if __name__ == "__main__":
-    for i, (name, msg) in enumerate(zip(names, examples)):
-        process(
-            Event(
-                name=name,
-                event="sample" + str(i),
-                message=msg,
-                email="sample" + str(i) + "@example.test",
-                source="Website" if i % 3 == 0 else "Instagram",
-            ),
-            now=time.time() - i * 3100,
+    os.environ.pop("GOOGLE_CALENDAR_TOKEN", None)
+    os.environ.pop("MODEL", None)
+    now = time.time()
+    ages = [0] * 5 + [1] * 6 + [2] * 3 + [3] * 5 + [4] * 2 + [5] * 4 + [6] * 3
+    for i, (name, message) in enumerate(zip(names, examples)):
+        at = now - ages[i] * 86400 - (i % 6) * 430 - 180
+        lead = Event(
+            name=name,
+            event="sample" + str(i),
+            message=message,
+            email=f"sample{i}@example.test",
+            source="Website" if i % 5 in (0, 3) else "Instagram",
         )
+        process(lead, now=at)
+        if i in (5, 12, 20):
+            process(
+                lead.model_copy(update={"event": f"confirm{i}", "message": "1"}),
+                now=at + 40,
+            )

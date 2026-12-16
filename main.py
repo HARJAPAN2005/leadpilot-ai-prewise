@@ -1,3 +1,5 @@
+from instagram import router
+import calendar_adapter
 import asyncio
 import json
 import os
@@ -33,6 +35,7 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(router)
 
 
 def admin(request: Request):
@@ -88,6 +91,8 @@ def state():
         errors = [json.loads(x[0]) for x in c.execute("select info from errors")]
     return dict(
         leads=leads,
+        storage="PostgreSQL" if os.getenv("DATABASE_URL") else "SQLite",
+        calendar="Google Meet" if calendar_adapter.enabled() else "Simulated",
         errors=errors,
         model=os.getenv("MODEL") or "Offline rules",
         reports={
@@ -123,6 +128,8 @@ def review(id: str, d: Decision):
             l["feedback"].append(
                 dict(
                     original=l["label"],
+                    total=l["total"],
+                    excluded=bool(l["fields"].get("excluded")),
                     fields=l["fields"],
                     at=l["updated"],
                     corrections=d.corrections,

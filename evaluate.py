@@ -47,8 +47,29 @@ def report(rows):
         unknown=pct([x for r in rows for x in r["unknown"]]),
         perField={
             k: pct([r["known"][k] for r in rows if k in r["known"]])
-            for k in ("service", "timeline", "budget")
+            for k in rows[0]["fields"]
         },
+        knownCount=sum(len(r["known"]) for r in rows),
+        unknownCount=sum(len(r["unknown"]) for r in rows),
+        eventCount=sum(len(r["routes"]) for r in rows),
+        reliability=[
+            dict(
+                band=label,
+                n=len(group),
+                accuracy=pct([r["actual"] == r["expected"] for r in group]),
+                meanConfidence=round(statistics.mean(r["confidence"] for r in group), 3)
+                if group
+                else None,
+            )
+            for label, group in [
+                (label, [r for r in rows if low <= r["confidence"] < high])
+                for label, low, high in [
+                    ("low", 0, 0.7),
+                    ("medium", 0.7, 0.9),
+                    ("high", 0.9, 1.01),
+                ]
+            ]
+        ],
         mean=round(statistics.mean(times), 2),
         median=statistics.median(times),
         p95=times[math.ceil(0.95 * len(rows)) - 1],
@@ -64,6 +85,8 @@ def report(rows):
 
 
 def run(v, split):
+    os.environ.pop("DATABASE_URL", None)
+    os.environ.pop("GOOGLE_CALENDAR_TOKEN", None)
     os.environ["PROMPT"] = v
     model = os.getenv("MODEL", "")
     name = ("live" if model else "offline") + "-" + v + split
@@ -100,7 +123,7 @@ def run(v, split):
                     routes=[a["status"] == b for a, b in zip(leads, case["routes"])],
                     known=known,
                     supported={
-                        k: ok and any(k in t.get("used", []) for t in l["traces"])
+                        k: ok and l.get("provenance", {}).get(k) == "model"
                         for k, ok in known.items()
                     },
                     unknown=unknown,
@@ -143,8 +166,12 @@ def run(v, split):
         rows=rows,
     )
     if not split:
+        data["transfer"] = report([r for r in rows if r["split"] == "transfer"])
         data["holdout"] = report([r for r in rows if r["split"] == "holdout"])
-    Path("evaluation/" + name + ".json").write_text(json.dumps(data, indent=2))
+    dest = Path("evaluation/" + name + ".json")
+    temp = dest.with_suffix(".temp")
+    temp.write_text(json.dumps(data, indent=2))
+    temp.replace(dest)
     print(data["summary"])
 
 

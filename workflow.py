@@ -1,3 +1,4 @@
+import calendar_adapter as calendar
 import hashlib
 import json
 import os
@@ -50,6 +51,13 @@ def move(l, s):
 
 @contextmanager
 def db(queue=False):
+    dsn = os.getenv("DATABASE_URL")
+    if dsn and not queue:
+        from storage import postgres
+
+        with postgres(dsn) as conn:
+            yield conn
+        return
     c = sqlite3.connect(
         os.getenv("RECOVERY", "recovery.db") if queue else os.getenv("DB", "pilot.db"),
         timeout=120,
@@ -89,12 +97,18 @@ def save(c, l):
 
 def slots(c, now):
     used = {r[0] for r in c.execute("select slot from meetings")}
-    return [
+    candidates = [
         s
-        for i in range(1, len(used) + 3)
+        for i in range(1, len(used) + 32)
         for s in [time.strftime("%Y-%m-%d 10:00 UTC", time.gmtime(now + i * DAY))]
         if s not in used
-    ][:2]
+    ]
+    if calendar.enabled():
+        free = calendar.available(candidates)
+        if len(free) < 2:
+            raise RuntimeError("Insufficient slots")
+        return free
+    return candidates[:2]
 
 
 def book(c, l, slot):
@@ -127,6 +141,14 @@ def route(c, l, e, block, previous):
     d = l["fields"]
     l["due"] = None
     l["review"] = block
+    if not block and l["label"] != "Cold":
+        times = [m["at"] for m in l["messages"] if m["direction"] == "out"]
+        if len(times) >= 5 or sum(t > l["updated"] - 7 * DAY for t in times) >= 3:
+            trace_note = "Message limit reached"
+            l["history"].append([l["updated"], trace_note])
+            l["limited"] = True
+        else:
+            l["limited"] = False
     if block == "Opted out":
         move(l, block)
     elif (
@@ -143,15 +165,35 @@ def route(c, l, e, block, previous):
             previous == "Booking pending" and e.message in ("1", "2") and l.get("slots")
         ):
             slot = l["slots"][int(e.message) - 1]
-            if slot in slots(c, l["updated"]) and allowed(l):
+            if not allowed(l):
+                return "Suppressed"
+            provider = calendar.enabled()
+            if provider != l.get("live_offer", False):
+                raise RuntimeError("Calendar configuration changed")
+            link = None
+            if (
+                provider
+                and calendar.instant(slot).timestamp() > l["updated"]
+                and not c.execute(
+                    "select lead from meetings where slot=?", (slot,)
+                ).fetchone()
+            ):
+                link = calendar.reserve(e.source + ":" + e.event, slot)
+            if link or (not provider and slot in slots(c, l["updated"])):
                 retry(lambda _: book(c, l, slot))
+                if link:
+                    l["meeting"] = slot + " • " + link
                 return send(l, "Confirmed • " + l["meeting"])
             l["slots"] = []
         if l["status"] != "Booked":
+            if not allowed(l):
+                return "Suppressed"
+            l["live_offer"] = calendar.enabled()
+            kind = "Google" if calendar.enabled() else "simulated"
             l["slots"] = slots(c, l["updated"])
             return send(
                 l,
-                f"Discuss your {d['service']} project? Reply 1 or 2 for a simulated Meet consultation. 1 • {l['slots'][0]}   2 • {l['slots'][1]}",
+                f"Discuss your {d['service']} project? Reply 1 or 2 for a {kind} Meet consultation. 1 • {l['slots'][0]}   2 • {l['slots'][1]}",
             )
     elif l["label"] == "Warm":
         move(l, "Follow-up sent")
@@ -173,7 +215,11 @@ def route(c, l, e, block, previous):
     return "No outreach"
 
 
-def transaction(e, now, target, trace):
+class InferenceRequired(Exception):
+    """Release the write lock before inference. Recheck all policy on re-entry."""
+
+
+def transaction(e, now, target, trace, evidence=None):
     with db() as c:
         key = e.source + ":" + e.event
         row = c.execute("select lead from events where event=?", (key,)).fetchone()
@@ -257,11 +303,24 @@ def transaction(e, now, target, trace):
         if old != "Opted out":
             move(l, "Qualifying")
             if not block and not (old == "Booking pending" and e.message in ("1", "2")):
-                try:
-                    l["fields"].update(extract(e.message, trace))
-                except Exception as ex:
+                if evidence is None:
+                    raise InferenceRequired
+                if trace.get("error"):
                     block = "Extraction failure"
-                    trace["error"] = type(ex).__name__
+                else:
+                    l["fields"].update(evidence)
+                    for field in evidence:
+                        l.setdefault("provenance", {})[field] = (
+                            "model" if field in trace.get("used", []) else "rule"
+                        )
+                    if "budget" in evidence and "currency" not in evidence:
+                        l["fields"].pop("currency", None)
+            if (
+                not block
+                and not (ids or set(l["contact"]) - {"name"})
+                and not l["fields"].get("excluded")
+            ):
+                block = "No verified contact"
             l.update(score(l["fields"], bool(ids or set(l["contact"]) - {"name"})))
             move(l, "Scored")
             trace["action"] = route(c, l, e, block, old)
@@ -292,7 +351,10 @@ def transaction(e, now, target, trace):
         save(c, l)
         if not conflict:
             for i in ids:
-                c.execute("insert or ignore into identities values(?,?)", (i, l["id"]))
+                c.execute(
+                    "insert into identities values(?,?) on conflict(identity) do nothing",
+                    (i, l["id"]),
+                )
         else:
             for other in matches - {l["id"]}:
                 a = get(c, other)
@@ -341,9 +403,25 @@ def process(e, target=None, now=None):
         chars=len(e.message),
     )
 
+    evidence = None
+    started = time.perf_counter()
+
     def run(i):
-        tr.update(start=time.perf_counter(), attempts=i + 1)
-        return transaction(e, now or time.time(), target, tr)
+        nonlocal evidence
+        tr.update(start=started, attempts=i + 1)
+        try:
+            return transaction(
+                e, now if now is not None else time.time(), target, tr, evidence
+            )
+        except InferenceRequired:
+            try:
+                evidence = extract(e.message, tr)
+            except Exception as ex:
+                evidence = {}
+                tr["error"] = type(ex).__name__
+            return transaction(
+                e, now if now is not None else time.time(), target, tr, evidence
+            )
 
     try:
         l = retry(run)
@@ -352,7 +430,7 @@ def process(e, target=None, now=None):
     except Exception as ex:
         enqueue(e, target, tr, type(ex).__name__, "CRM or adapter")
         raise RuntimeError("Queued for recovery") from None
-    if tr.get("error"):
+    if tr.get("error") and l.get("review") == "Extraction failure":
         enqueue(e, l["id"], tr, tr["error"], "Extraction")
     return l
 

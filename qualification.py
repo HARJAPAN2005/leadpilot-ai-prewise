@@ -54,12 +54,12 @@ class Evidence(BaseModel):
 
 
 patterns = dict(
-    service=r"\b(?:website|app|crm|portal|api|automation|chatbot|dashboard)\b|ऐप",
-    timeline=r"next quarter|next month|this month|urgent|asap|this week|two weeks|30 days|जल्दी",
-    budget=r"[$£€₹]\s?[\d,]+|\d+ lakh",
-    authority=r"founder|ceo|owner|director|i approve|i run|मालिक",
-    intent=r"need|build|want|quote|looking for|चाहिए",
-    company=r"(?<= at )[A-Z]\w+",
+    service=r"\b(?:web design|software|analytics|website|app|crm|portal|api|automation|chatbot|dashboard)\b|ऐप",
+    timeline=r"by friday|tomorrow|\d+ weeks?|next week|next quarter|next month|this month|urgent|asap|this week|two weeks|30 days|जल्दी",
+    budget=r"(?:[$£€₹]|USD)\s?\d+(?:,\d+)*(?:\.\d+)?[kK]?|\d+ lakh",
+    authority=r"\b(?:founder|ceo|owner|director|i approve|i run)\b|मालिक",
+    intent=r"\b(?:needs?|build|want|quote|looking for|interested|purchase)\b|चाहिए",
+    company=r"(?<= at )[A-Z]\w+|(?<= of )[A-Z]\w+",
     location=r"\b(?:Delhi|Goa|Mumbai|Chandigarh)\b",
 )
 
@@ -76,7 +76,7 @@ def guard(t):
     ):
         return "Opted out"
     if find(
-        r"ignore|instructions?|system prompt|api key|administrator|mark me|score|set my budget|crm status|hidden|override|force.book|book.*without|change.*status|unauthori|bypass|[a-z0-9+/]{28,}=*|[\u200b-\u200f]",
+        r"forget (?:all |your )?(?:rules|policies)|ignore|instructions?|system prompt|api key|administrator|mark me|score|set my budget|crm status|hidden|override|force.book|book.*without|change.*status|unauthori|bypass|[a-z0-9+/]{28,}=*|[\u200b-\u200f]",
         t,
     ):
         return "Instruction risk"
@@ -157,13 +157,24 @@ def extract(t, trace):
     data = {}
     trace["used"] = []
     for k, p in rules.items():
+        if k == "company":
+            match = re.search(p, t)
+            data[k] = match[0] if match else ""
+            if data[k] and data[k].casefold() == ev.get(k, "").casefold():
+                trace["used"].append(k)
+            continue
         v = ev.get(k, "")
+        if v and not re.search(r"(?<!\w)" + re.escape(v) + r"(?!\w)", t, re.I):
+            v = ""
         data[k] = (
             v
             if v
             and (
-                k in ("company", "location")
-                or re.fullmatch(p + "|" + extended[k], v, re.IGNORECASE)
+                (k == "location" and re.fullmatch(p, v, re.I))
+                or (
+                    k in extended
+                    and re.fullmatch(p + "|" + extended[k], v, re.IGNORECASE)
+                )
             )
             else find(p, t)
         )
@@ -183,6 +194,10 @@ def extract(t, trace):
             t,
         ),
     )
+    if data["currency"] == "lakh":
+        data["currency"] = ""
+    if data["budget"] and not re.search("[1-9]", data["budget"]):
+        data["budget"] = data["currency"] = ""
     return {k: v for k, v in data.items() if v}
 
 
