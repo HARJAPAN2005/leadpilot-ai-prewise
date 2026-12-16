@@ -15,8 +15,8 @@ Each unobserved signal earns zero. Excluded requests such as student work, inter
 
 ## Route and confidence
 
-**Hot · 75–100** Offer two simulated consultation times. Require an explicit selection. **Warm · 40–74** Ask up to two questions about budget, timing or authority. Keep the conservative score after silence. **Cold · 0–39** Park clear exclusions. Incomplete and uncertain requests go to a person.
+**Hot · 75–100** Offer two available consultation times. Require an explicit selection. **Warm · 40–74** Ask up to two questions about budget, timing or authority. Keep the conservative score after silence. **Cold · 0–39** Park clear exclusions. Incomplete and uncertain requests go to a person.
 
 Confidence starts at 0.35. Add 0.30 for fit, 0.10 for contact and 0.08 each for budget, timing and authority. An exclusion gets 0.95. This measures completeness, with no statistical calibration.
 
-Below 0.70, hold for review. Fit plus contact clears this bar at 0.75. Even all non-fit signals reach only 0.69. Fit alone at 0.65 needs verification. Sensitive requests, identity conflicts and failed extraction override the label. Opt-out suppresses all outreach. Blocked inputs retain prior evidence or a provisional contact-only score.
+Missing contact or confidence below 0.70 triggers review. Fit plus contact clears this bar at 0.75. Even all non-fit signals reach only 0.69. Fit alone at 0.65 needs verification. Sensitive requests, identity conflicts and failed extraction override the label. Opt-out suppresses all outreach. Blocked inputs retain prior evidence or a provisional contact-only score.

@@ -1,0 +1,5 @@
+# Preserve the exact byte sequence used for the published benchmark digest.
+evaluation/dataset.jsonl -text
+*.mp4 binary
+*.png binary
+*.pdf binary

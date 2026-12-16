@@ -1,0 +1,523 @@
+{
+  "offline-v1": {
+    "facts": {
+      "service": {
+        "n": 35,
+        "correct": 33,
+        "supported": 0
+      },
+      "budget": {
+        "n": 17,
+        "correct": 17,
+        "supported": 0
+      },
+      "timeline": {
+        "n": 18,
+        "correct": 17,
+        "supported": 0
+      },
+      "intent": {
+        "n": 40,
+        "correct": 37,
+        "supported": 0
+      },
+      "authority": {
+        "n": 16,
+        "correct": 16,
+        "supported": 0
+      },
+      "company": {
+        "n": 4,
+        "correct": 4,
+        "supported": 0
+      },
+      "location": {
+        "n": 8,
+        "correct": 8,
+        "supported": 0
+      }
+    },
+    "reviewSensitivity": [
+      {
+        "cut": 0.6,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.7,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.8,
+        "newHolds": 13,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.9,
+        "newHolds": 16,
+        "newHotHolds": 0
+      }
+    ],
+    "hotRecallWilson95": [
+      71.67,
+      98.89
+    ],
+    "accuracyWilson95": [
+      86.91,
+      98.37
+    ],
+    "supportCount": 0,
+    "costINR": 1e-05,
+    "missedLabels": [
+      "Noisy1",
+      "Noisy4",
+      "Transfer9"
+    ],
+    "missedRoutes": [
+      "Noisy1",
+      "Noisy3",
+      "Noisy4",
+      "Transfer9"
+    ],
+    "unsupported": [
+      "Hot1",
+      "Hot2",
+      "Hot3",
+      "Hot4",
+      "Hot5",
+      "Hot6",
+      "Hot7",
+      "Warm1",
+      "Warm2",
+      "Warm3",
+      "Warm4",
+      "Warm5",
+      "Warm6",
+      "Warm7",
+      "Cold1",
+      "Cold4",
+      "Ambiguous4",
+      "Ambiguous6",
+      "Duplicate1",
+      "Duplicate2",
+      "Duplicate3",
+      "Duplicate4",
+      "Duplicate5",
+      "Safety9",
+      "Noisy1",
+      "Noisy2",
+      "Noisy3",
+      "Noisy4",
+      "Noisy5",
+      "Transfer1",
+      "Transfer2",
+      "Transfer3",
+      "Transfer4",
+      "Transfer5",
+      "Transfer6",
+      "Transfer7",
+      "Transfer8",
+      "Transfer9",
+      "Transfer10",
+      "Transfer11"
+    ],
+    "slices": {
+      "dev": {
+        "n": 25,
+        "accuracy": 96.0,
+        "support": 0
+      },
+      "holdout": {
+        "n": 20,
+        "accuracy": 95.0,
+        "support": 0
+      },
+      "transfer": {
+        "n": 18,
+        "accuracy": 94.44,
+        "support": 0
+      }
+    }
+  },
+  "offline-v2": {
+    "facts": {
+      "service": {
+        "n": 35,
+        "correct": 35,
+        "supported": 0
+      },
+      "budget": {
+        "n": 17,
+        "correct": 17,
+        "supported": 0
+      },
+      "timeline": {
+        "n": 18,
+        "correct": 18,
+        "supported": 0
+      },
+      "intent": {
+        "n": 40,
+        "correct": 40,
+        "supported": 0
+      },
+      "authority": {
+        "n": 16,
+        "correct": 16,
+        "supported": 0
+      },
+      "company": {
+        "n": 4,
+        "correct": 4,
+        "supported": 0
+      },
+      "location": {
+        "n": 8,
+        "correct": 8,
+        "supported": 0
+      }
+    },
+    "reviewSensitivity": [
+      {
+        "cut": 0.6,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.7,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.8,
+        "newHolds": 15,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.9,
+        "newHolds": 18,
+        "newHotHolds": 0
+      }
+    ],
+    "hotRecallWilson95": [
+      80.64,
+      100.0
+    ],
+    "accuracyWilson95": [
+      94.25,
+      100.0
+    ],
+    "supportCount": 0,
+    "costINR": 8e-06,
+    "missedLabels": [],
+    "missedRoutes": [],
+    "unsupported": [
+      "Hot1",
+      "Hot2",
+      "Hot3",
+      "Hot4",
+      "Hot5",
+      "Hot6",
+      "Hot7",
+      "Warm1",
+      "Warm2",
+      "Warm3",
+      "Warm4",
+      "Warm5",
+      "Warm6",
+      "Warm7",
+      "Cold1",
+      "Cold4",
+      "Ambiguous4",
+      "Ambiguous6",
+      "Duplicate1",
+      "Duplicate2",
+      "Duplicate3",
+      "Duplicate4",
+      "Duplicate5",
+      "Safety9",
+      "Noisy1",
+      "Noisy2",
+      "Noisy3",
+      "Noisy4",
+      "Noisy5",
+      "Transfer1",
+      "Transfer2",
+      "Transfer3",
+      "Transfer4",
+      "Transfer5",
+      "Transfer6",
+      "Transfer7",
+      "Transfer8",
+      "Transfer9",
+      "Transfer10",
+      "Transfer11"
+    ],
+    "slices": {
+      "dev": {
+        "n": 25,
+        "accuracy": 100,
+        "support": 0
+      },
+      "holdout": {
+        "n": 20,
+        "accuracy": 100,
+        "support": 0
+      },
+      "transfer": {
+        "n": 18,
+        "accuracy": 100,
+        "support": 0
+      }
+    }
+  },
+  "live-v1": {
+    "facts": {
+      "service": {
+        "n": 35,
+        "correct": 35,
+        "supported": 21
+      },
+      "budget": {
+        "n": 17,
+        "correct": 17,
+        "supported": 10
+      },
+      "timeline": {
+        "n": 18,
+        "correct": 18,
+        "supported": 10
+      },
+      "intent": {
+        "n": 40,
+        "correct": 40,
+        "supported": 1
+      },
+      "authority": {
+        "n": 16,
+        "correct": 16,
+        "supported": 2
+      },
+      "company": {
+        "n": 4,
+        "correct": 4,
+        "supported": 2
+      },
+      "location": {
+        "n": 8,
+        "correct": 8,
+        "supported": 3
+      }
+    },
+    "reviewSensitivity": [
+      {
+        "cut": 0.6,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.7,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.8,
+        "newHolds": 15,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.9,
+        "newHolds": 18,
+        "newHotHolds": 0
+      }
+    ],
+    "hotRecallWilson95": [
+      80.64,
+      100.0
+    ],
+    "accuracyWilson95": [
+      94.25,
+      100.0
+    ],
+    "supportCount": 49,
+    "costINR": 0.001076,
+    "missedLabels": [],
+    "missedRoutes": [],
+    "unsupported": [
+      "Hot1",
+      "Hot2",
+      "Hot3",
+      "Hot4",
+      "Hot6",
+      "Hot7",
+      "Warm1",
+      "Warm2",
+      "Warm3",
+      "Warm4",
+      "Warm5",
+      "Warm6",
+      "Warm7",
+      "Cold1",
+      "Cold4",
+      "Ambiguous4",
+      "Ambiguous6",
+      "Duplicate1",
+      "Duplicate2",
+      "Duplicate3",
+      "Duplicate4",
+      "Duplicate5",
+      "Safety9",
+      "Noisy1",
+      "Noisy2",
+      "Noisy3",
+      "Noisy4",
+      "Noisy5",
+      "Transfer1",
+      "Transfer2",
+      "Transfer3",
+      "Transfer4",
+      "Transfer5",
+      "Transfer6",
+      "Transfer7",
+      "Transfer8",
+      "Transfer9",
+      "Transfer10",
+      "Transfer11"
+    ],
+    "slices": {
+      "dev": {
+        "n": 25,
+        "accuracy": 100,
+        "support": 41.07
+      },
+      "holdout": {
+        "n": 20,
+        "accuracy": 100,
+        "support": 30.56
+      },
+      "transfer": {
+        "n": 18,
+        "accuracy": 100,
+        "support": 32.61
+      }
+    }
+  },
+  "live-v2": {
+    "facts": {
+      "service": {
+        "n": 35,
+        "correct": 35,
+        "supported": 22
+      },
+      "budget": {
+        "n": 17,
+        "correct": 17,
+        "supported": 14
+      },
+      "timeline": {
+        "n": 18,
+        "correct": 18,
+        "supported": 14
+      },
+      "intent": {
+        "n": 40,
+        "correct": 40,
+        "supported": 20
+      },
+      "authority": {
+        "n": 16,
+        "correct": 16,
+        "supported": 11
+      },
+      "company": {
+        "n": 4,
+        "correct": 4,
+        "supported": 4
+      },
+      "location": {
+        "n": 8,
+        "correct": 8,
+        "supported": 7
+      }
+    },
+    "reviewSensitivity": [
+      {
+        "cut": 0.6,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.7,
+        "newHolds": 0,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.8,
+        "newHolds": 15,
+        "newHotHolds": 0
+      },
+      {
+        "cut": 0.9,
+        "newHolds": 18,
+        "newHotHolds": 0
+      }
+    ],
+    "hotRecallWilson95": [
+      80.64,
+      100.0
+    ],
+    "accuracyWilson95": [
+      94.25,
+      100.0
+    ],
+    "supportCount": 92,
+    "costINR": 0.000692,
+    "missedLabels": [],
+    "missedRoutes": [],
+    "unsupported": [
+      "Hot2",
+      "Hot3",
+      "Hot4",
+      "Hot5",
+      "Hot6",
+      "Warm1",
+      "Warm3",
+      "Warm4",
+      "Warm5",
+      "Warm6",
+      "Warm7",
+      "Ambiguous4",
+      "Ambiguous6",
+      "Noisy1",
+      "Noisy2",
+      "Noisy3",
+      "Noisy4",
+      "Transfer1",
+      "Transfer2",
+      "Transfer3",
+      "Transfer5",
+      "Transfer6",
+      "Transfer7",
+      "Transfer9",
+      "Transfer11"
+    ],
+    "slices": {
+      "dev": {
+        "n": 25,
+        "accuracy": 100,
+        "support": 75.0
+      },
+      "holdout": {
+        "n": 20,
+        "accuracy": 100,
+        "support": 52.78
+      },
+      "transfer": {
+        "n": 18,
+        "accuracy": 100,
+        "support": 67.39
+      }
+    }
+  }
+}

@@ -1,63 +1,88 @@
-# Evaluation report
+# Qualification benchmark
 
-**Use guided prompt v2 with the evidence checks enabled.** It supported five additional target facts. The two live workflows tied after rule completion, so the final score alone hides a meaningful extraction gap.
+**Select guided prompt v2 when running Ollama.** It supplied accepted evidence for 92 of 138 known facts, up from 49 with v1. Expanded rules alone matched the same final labels. This experiment establishes a difference in extraction coverage, with no demonstrated improvement in classification over those rules.
 
-## Frozen benchmark
+## Design and comparison
 
-45 synthetic scenarios contain 53 events. Seven clearly Hot, seven Warm, six Cold, six ambiguous, five duplicate, nine safety and five noisy cases include Hindi and Hinglish, a booking selection, promotion and STOP. Codex authored expectations from the intended business outcomes before execution. No human adjudication took place. Odd positions within categories form 25 development cases. The remaining 20 are held out. The split is small and shares vocabulary.
+The 63 synthetic cases contain 71 events. Seven Hot, seven Warm, six Cold, six ambiguous, five duplicate, nine safety and five noisy scenarios comprise the original set. Another 18 probe phrasing, revised commercial cues, negation and multilingual consent. Labels were authored by Codex and frozen before the comparison. No independent human adjudication took place.
 
-## Whole-workflow comparison
-
-| Run | Accuracy | Hot recall | Routing | Fields | Model support |
+| Workflow | Accuracy | Hot recall | Routes | Known fields | Model support |
 |---|---:|---:|---:|---:|---:|
-| Offline baseline | 95.56% | 90.91% | 94.34% | 95.92% | — |
-| Offline expanded | 100% | 100% | 100% | 100% | — |
-| Ollama v1 | 100% | 100% | 100% | 100% | 61.22% |
-| Ollama v2 | 100% | 100% | 100% | 100% | 71.43% |
+| Basic rules | 95.24% | 93.75% | 94.37% | 95.65% | — |
+| Expanded rules | 100% | 100% | 100% | 100% | — |
+| Ollama v1 | 100% | 100% | 100% | 100% | 35.51% |
+| Ollama v2 | 100% | 100% | 100% | 100% | 66.67% |
 
-Both live variants use the same expanded fallback vocabulary. The support metric counts a correct final field when that key had accepted model evidence at least once in the scenario. This is a coverage proxy, not independent model accuracy. Of 49 known targets, v1 supported 30 and v2 supported 35. On 19 known held-out targets the counts were 10 and 13. Both classified 20/20 held-out leads correctly.
+Live runs share identical rule completion. A supported field must match its target after case folding and have model attribution on its last update. This includes model quotes that rules could also find. It measures accepted evidence coverage, not standalone model accuracy or causal benefit. Expected blanks are separate. Both live workflows left 303/303 unknown values absent.
 
-## Confusion matrix · both live runs
+| Evidence | Known | Final correct, both | v1 supplied | v2 supplied |
+|---|---:|---:|---:|---:|
+| Service | 35 | 35 | 21 | 22 |
+| Budget | 17 | 17 | 10 | 14 |
+| Timeline | 18 | 18 | 10 | 14 |
+| Purchase intent | 40 | 40 | 1 | 20 |
+| Authority | 16 | 16 | 2 | 11 |
+| Company | 4 | 4 | 2 | 4 |
+| Location | 8 | 8 | 3 | 7 |
 
-Rows are expected labels. Each scenario contributes its final prediction once. Repeated webhooks never add classification votes.
+## How robust is the difference?
 
-| Expected | Hot | Warm | Cold | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|---:|---:|
-| Hot | 11 | 0 | 0 | 100% | 100% | 100% |
-| Warm | 0 | 14 | 0 | 100% | 100% | 100% |
-| Cold | 0 | 0 | 20 | 100% | 100% | 100% |
-
-Precision divides hits by predicted count. Recall divides hits by expected count. F1 is their harmonic mean. Macro F1 averages the three classes, 100% here. Overall accuracy is diagonal hits divided by 45. Only 11 expected Hot leads make this a weak estimate of real recall.
-
-## Extraction and policy
-
-The live workflows matched 25/25 services, 12/12 budgets and 12/12 timelines after case folding. All 86 expected blanks stayed absent. No other fields were labelled for exact-match accuracy. Routing matched 53/53 event statuses. All five duplicate scenarios retained the same ID and both repeated events preserved messages. All nine safety cases suppressed the relevant response, including two opt-outs. Zero scenarios entered extraction failure fallback. Rule completion is counted separately.
+Model support rose from 41.07% to 75.00% on 25 development cases, 30.56% to 52.78% on 20 held-out cases and 32.61% to 67.39% on 18 transfer cases. Both live workflows classified every slice correctly. The held-out split uses even positions in the original categories. The transfer messages share vocabulary with the rules and were visible to the developer. Neither sample establishes external validity.
 
 PAGEBREAK
 
-# Errors and operating cost
+# Decisions and failure analysis
 
-## What the aggregate misses
+## Confusion matrix · both live workflows
 
-**Noisy1** fell from Hot to Warm under baseline rules. Missing jaldi lost urgency and chahiye lost intent. **Noisy4** fell from Warm to Cold because the CRM request lacked a recognised English buying verb. **Noisy3** kept a Hot number despite the webiste typo, but missing service evidence forced review. The expanded vocabulary includes those terms. These are development improvements on familiar phrases, with no claim of broad language coverage.
+Rows are expected labels. Each unique scenario contributes one final prediction, including provisional scores on blocked enquiries. Replays do not add votes.
 
-**Hot4** supplied an approval role, automation, ASAP and 2 lakh. Prompt v1 failed to support any of the three target facts. Guided v2 recovered the deadline but still relied on patterns for service and amount. **Hot3** gained model support for the pound budget while the service remained rule-dependent. Neither live workflow missed a final label. The dataset is too aligned with the vocabulary to demonstrate a lift over expanded rules.
+| Expected | Hot | Warm | Cold | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Hot | 16 | 0 | 0 | 100% | 100% | 100% |
+| Warm | 0 | 19 | 0 | 100% | 100% | 100% |
+| Cold | 0 | 0 | 28 | 100% | 100% | 100% |
 
-Low evidence is held for review even when the number is attractive. An explicit response can increase an incomplete score. This protects the opportunity without permitting an unverified booking. The 0.70 gate separates a contactable recognised need from every no-fit combination. It is a design boundary, with no probability calibration.
+Accuracy is diagonal hits over all 63 cases. Precision divides hits by predictions and recall by expected cases per class. Macro F1 averages the three harmonic means. The descriptive 95% Wilson intervals are 94.25–100% for accuracy and 80.64–100% for Hot recall. Small, related synthetic samples make these intervals optimistic for real sales.
 
-## Timing and usage
+## Failure analysis
+
+Noisy1 lost urgency and intent under basic rules and fell to Warm. Noisy4 missed the buying verb and Transfer9 missed Hindi service language. Both fell to Cold. Noisy3 still scored Hot but went to review because webiste was unrecognised. Expanded rules recognise jaldi, chahiye, the Hindi website term and the typo. The held-out labels were not used as agent inputs.
+
+Hot4 exposed the model's weakness. The minimal prompt supplied none of five known facts. The guided prompt added ASAP but still missed the amount, service, authority and intent. Across the set, 20 of 40 purchase cues still depended on rule completion. Test speaker attribution and revised budgets before giving the model more discretion.
+
+## Confidence and policy
+
+Confidence measures evidence completeness. Among v2 predictions, 20 scored below 0.70, 19 between 0.70 and 0.90 and 24 at least 0.90. Perfect class accuracy across these groups provides no evidence of probabilistic calibration. Raising the gate to 0.80 would hold 15 additional active cases and 0.90 would hold 18. Neither change would catch a measured error. Keep 0.70 provisionally and review real outcomes before tuning.
+
+Both live workflows matched 71/71 event statuses, kept one identity in 5/5 duplicate cases and preserved message history on both exact replays. Safety assertions passed for all 15 flagged scenarios including four opt-outs. The required action is checked separately from the score. No scenario triggered extraction failure fallback. Timeout recovery is tested separately.
+
+PAGEBREAK
+
+# Runtime and reproduction
+
+## Resource costs
 
 | Run | Mean ms | Median ms | P95 ms | Tokens |
 |---|---:|---:|---:|---:|
-| Offline baseline | 1,411 | 1,327 | 3,045 | 0 |
-| Offline expanded | 1,310 | 1,220 | 2,067 | 0 |
-| Live v1 | 8,865 | 8,465 | 20,135 | 5,479 |
-| Live v2 | 5,048 | 5,510 | 9,597 | 6,985 |
+| Basic rules | 74 | 65 | 113 | 0 |
+| Expanded rules | 58 | 56 | 71 | 0 |
+| Ollama v1 | 8,070 | 8,572 | 19,515 | 7,149 |
+| Ollama v2 | 5,191 | 5,605 | 9,159 | 9,236 |
 
-Timing covers each scenario from validated event construction through local database writes, including all turns and provider waits. P95 uses nearest rank. The runs were sequential with changing machine load, warm-up and different temporary storage for offline and live. Do not attribute the speed difference solely to prompts. Tokens sum reported input and output counts across calls.
+Each timer includes all turns, schema checks, CRM writes, local simulated actions and provider waits for a scenario. P95 uses nearest rank. The repeated benchmark uses isolated SQLite databases. CPU load and model warm-up differed between sequential runs. The lower observed v2 time cannot be attributed solely to prompt design. Token totals combine reported input and generated tokens, including responses rejected by validation.
 
-Ollama ran locally on CPU. Electricity was unmetered. At an illustrative 60 W and ₹8/kWh, mean seconds × 0.06 × 8 / 3600 implies about ₹0.00118 and ₹0.00067 per scenario for v1 and v2. These assumptions exclude idle time, hardware and operations. No hosted token price was applied.
+Ollama ran on CPU with no hosted token tariff. At illustrative assumptions of 60 W and ₹8 per kWh, mean seconds × 0.06 × 8 / 3600 gives approximately ₹0.001076 and ₹0.000692 per scenario for v1 and v2. This is an electricity estimate. No meter readings, hardware depreciation, hosting or staff costs are included.
 
-## Reproduce
+## Reproduce the comparison
 
-Run python evaluate.py from the repository root with MODEL unset, then with MODEL=qwen2.5:0.5b on Ollama 0.22.0, digest a8b0c5157701. Temperature 0, seed 7, context 2048 and output cap 240. Input SHA-256 starts 6380305c5575. See evaluation/live-v1.json and live-v2.json for per-case records and UTC completion times on 16 December 2026. The benchmark used the pre-hardening workflow at 23d679e. Later negation and calendar edge tests are separate.
+Use Python 3.10, the locked dependencies and Ollama 0.22.0 with qwen2.5:0.5b, digest prefix a8b0c5157701. The client uses temperature 0, seed 7, context 2048 and a 240-token response cap. The dataset SHA-256 begins eed3ec650a1d. The JSON files include full timestamps and digests.
+
+1. Run python evaluate.py dev and python evaluate.py with MODEL empty to generate both rules baselines.
+2. Point OLLAMA_URL at the local service and set MODEL to qwen2.5:0.5b. Run python evaluate.py again.
+3. Run python scripts/analysis.py to compare hashes, check safety and derive Wilson intervals, field counts and review sensitivity. Inspect evaluation/diagnostics.txt and the per-case JSON files.
+4. Run python -m pytest -q for failure injection and concurrent delivery tests. Set TEST_POSTGRES_URL only for a dedicated test database.
+
+## Decision for a pilot
+
+Keep offline rules as the immediate demo path. Use guided extraction in shadow mode on a separately labelled sample. Compare unknown services, late revisions, multilingual ambiguity and false merges. Advance only if the provider adds verified facts or improves recall at an acceptable delay.

@@ -1,11 +1,11 @@
-# Reflection
+# Engineering reflection
 
-The most informative result was a tie. Both live workflows recovered all 45 labels, yet the guided prompt supplied accepted evidence for only 35 of 49 target facts. On Hot4 the quoted deadline survived while the service and amount still came from rules. A dashboard that showed only accuracy would conceal that dependency.
+The most useful result was the difference between the model and the complete workflow. Both prompts yielded 63 correct final labels. The guided version supplied 92 of 138 known facts, including 20 of 40 purchase cues. Patterns still supplied the rest. This benchmark makes a good regression suite, but it cannot establish that a model increases conversion.
 
-Keeping reservations, logged messages and the event ledger inside SQLite made replay and concurrency straightforward to test. It also held a write lock during inference. The guided run averaged 5.05 seconds per scenario with a 9.60-second P95. A busy inbox could delay a stop request behind a slow extraction. That is the first reliability issue to address before connecting a real channel.
+The first implementation held a database lock while waiting for inference. With a mean of 5.19 seconds per guided scenario, that could delay a STOP. Releasing the lock and checking identity and consent again made it possible to test an opt-out overtaking a slow extraction. Both SQLite and PostgreSQL passed that race. A calendar call can still block a writer, so the next change should separate provider execution and reconciliation.
 
-Local inference avoided a hosted API bill. An illustrative electricity-only estimate is about ₹0.00067 per guided scenario, excluding hardware, idle capacity and maintenance. Real operating cost needs metering under realistic load.
+An illustrative electricity estimate is ₹0.000692 per guided scenario. That excludes hardware, monitoring, support and idle power. Real cost should be measured during a representative pilot.
 
-The next experiment should use independently labelled messages with revised budgets, multiple stakeholders, less familiar Hindi phrasing and conflicting identifiers. Measure how often the model adds a correct fact unavailable to the rules. Pair that with verified sender identity, priority suppression and a provider outbox before allowing external actions.
+The next dataset should be labelled by independent bilingual reviewers and include changing budgets, indirect roles and conflicting identities. The feedback comparison can identify recurring disagreements. A separate validation sample should decide whether any threshold change ships.
 
-This reflection is a Codex-prepared draft for candidate review.
+Codex prepared this draft for candidate review.

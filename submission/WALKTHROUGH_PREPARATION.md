@@ -10,13 +10,13 @@ A prospect can ask about a website on Instagram and return through a contact for
 
 ## Two-minute architecture explanation
 
-Start at main.py. FastAPI validates the incoming event against qualification.Event. The workflow locks an SQLite write transaction, checks the source and event ID, resolves email, phone or an Instagram handle, then loads or creates a lead. The history records lifecycle transitions. An opt-out skips inference. An instruction risk or sensitive message stays with a reviewer.
+Start at main.py. FastAPI validates the incoming event against qualification.Event. The workflow opens a short CRM transaction, checks the source and event ID, resolves email, phone or an Instagram handle, then loads or creates a lead. If extraction is needed the transaction releases the lock before inference and rechecks state afterwards. The history records lifecycle transitions. An opt-out skips inference. An instruction risk or sensitive message stays with a reviewer.
 
 For safe inputs, Ollama receives a system instruction and a separate customer message. It must return seven quoted strings. Pydantic checks the shape. Substring checks reject invented evidence and patterns constrain business signals. Supported expressions fill gaps. In offline mode the patterns work independently. Scoring and confidence are inspectable functions. High-scoring evidence can never grant the model access to an action.
 
 The lead aggregate keeps the thread, latest evidence, owner, outstanding reminder and audit entries. Identifiers, events and slots have unique keys. The transaction commits the simulated action and the event together. If delivery were external, a database rollback could not retract it. Production would require an outbox, provider idempotency and reconciliation.
 
-Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adversarial enquiry and the reviewer inbox. Explain that the current write lock spans inference, which makes this intentionally low-throughput. Separate event intake from extraction before scaling.
+Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adversarial enquiry and the reviewer inbox. Explain the STOP race in tests/test_hardening.py. The transaction rechecks consent after extraction. Remote calendar I/O still needs an outbox.
 
 ## Thirty-minute route
 
@@ -33,8 +33,8 @@ Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adve
 2. **Why no general planner?** A small finite action set makes invalid transitions easy to reject and test.
 3. **Why FastAPI?** Event validation and interactive API documentation use the same types.
 4. **Why SQLite?** The evaluator can run a transactional CRM without a hosted account.
-5. **What would change in Postgres?** Keep unique indexes, split JSON histories into append-only tables and lock affected identities instead of all writers.
-6. **Where does the model contribute?** It proposes literal evidence, including expressions in the extended service and timeline vocabulary. Inspect modelFields and supported.
+5. **How does PostgreSQL work?** storage.py uses the same ledger schema in a private namespace with a transaction advisory lock. Add finer locking and append-only history at scale.
+6. **Where does the model contribute?** It proposes literal evidence, including expressions in the extended service and timeline vocabulary. Inspect provenance and supported. A field counts only if the final value is correct and attributed to the model.
 7. **What happens offline?** The model call is skipped entirely. The local rules supply the supported subset.
 8. **Why Qwen 0.5B?** A small CPU model makes a genuine local comparison possible with limited free memory. Language quality is constrained.
 9. **How are prompts isolated?** Only a fixed system prompt and one customer string reach Ollama. Expected labels and credentials stay outside.
@@ -55,7 +55,7 @@ Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adve
 24. **How do you handle retries?** Source and event ID map to the saved lead. Replays return the current record with a duplicate flag.
 25. **Can simultaneous webhooks race?** BEGIN IMMEDIATE serialises writers. The test sends four copies through a thread pool.
 26. **What prevents two bookings?** A slot primary key, unique lead constraint and availability recheck inside the transaction.
-27. **Is there a real Meet invitation?** No. A simulated reservation records a UTC slot. Real invitations need calendar consent and provider responses.
+27. **Is there a real Meet invitation?** The default is a simulation. The optional adapter checks free/busy and verifies a provider-returned Meet URL. It does not send guest invitations. Only mock provider responses were tested.
 28. **What if a slot becomes unavailable?** The offer is refreshed when policy allows another message.
 29. **How often can the system write to a prospect?** Three messages in seven days and five over the lead lifetime, including confirmations.
 30. **Is consent checked again?** The dispatcher checks the permitted state and cap inside the transaction. STOP clears pending work.
@@ -63,7 +63,7 @@ Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adve
 32. **What if the CRM fails?** A second SQLite file holds replay payloads. Both still share the host failure domain.
 33. **What does extraction replay do?** It stores recovered evidence for human inspection without restarting messaging.
 34. **How is PII handled?** Synthetic data only. Traces use character lengths, signal names and a hashed reference. The private CRM and queue still hold raw synthetic content.
-35. **Can a reviewer change the model?** Feedback preserves original and corrected outcomes separately. A future offline review can justify a version change.
+35. **Can a reviewer change the model?** Feedback preserves original and corrected outcomes separately. scripts/feedback.py replays different thresholds against reviewed labels without changing production.
 36. **How are test labels protected?** Only the event enters process. Labels are read by the harness for comparison.
 37. **Why distinguish cases and events?** A cross-channel repeat should not earn a second classification vote. Routing is evaluated per event.
 38. **What is Hot recall?** Correctly predicted Hot cases divided by all expected Hot cases. Missing a qualified buyer is expensive.
@@ -75,6 +75,11 @@ Show a Warm lead becoming Hot, then replay a slot selection. Finish with an adve
 44. **How would you measure cost?** Meter electricity and machine utilisation over representative traffic, or apply a hosted provider's separate input and output prices.
 45. **What would you change first?** Collect independently adjudicated examples with negation, budget revisions and identity conflicts. Measure false merges before permitting live delivery.
 46. **How did Codex help?** Codex generated and tested substantial implementation and prepared the materials. Describe personal review only after completing it.
+
+47. **How do you test live services safely?** The suite runs against both database engines, signs local Meta events and mocks calendar and OTLP transports. No actual invitations, leads or traces leave the machine during QA.
+48. **Why is model support lower than final accuracy?** The final value may come from validated patterns. The new seven-field metric also counts buying intent, authority, company and location.
+49. **How can a STOP overtake inference?** No CRM write lock is held while Ollama runs. The pending transaction re-reads the current identity and opted-out status before using any result.
+50. **How should we interpret perfect recall?** Sixteen Hot examples leave substantial uncertainty. Report the Wilson interval and recruit independent reviewers.
 
 ## Personal study checklist
 

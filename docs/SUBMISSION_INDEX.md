@@ -14,7 +14,7 @@ Prewise · AI Engineer (AI Workflows) · Agentic AI Lead Automation
 | 03 · Scoring rubric | Evidence, partial credit and review threshold |
 | 04 · Evaluation report | Frozen labels, live comparison and error analysis |
 | 05 · Mini PRD | Users, acceptance targets and risks |
-| 06 · Demo video | 3 min 50 s with captions and four journeys |
+| 06 · Demo video | 4 min 06 s captioned recording of four journeys |
 | 07 · Reflection | Lessons, costs and limitations |
 | 08 · QA report | Regression evidence and verification bounds |
 
@@ -34,4 +34,4 @@ Open localhost on port 8126. Run python evaluate.py for offline results. Configu
 
 ## Scope and disclosure
 
-Webhooks, delivery and Meet reservations use synthetic inputs and local simulations. Real providers require credentials and operational safeguards. OpenAI Codex generated substantial architecture, code, tests, dataset, evaluation, documents and recording automation. Codex ran the checks. Candidate review and final submission remain outstanding.
+The demo uses simulated channels and bookings. PostgreSQL and SQLite are tested. Remote adapters require provider verification. OpenAI Codex generated substantial architecture, code, tests, dataset, evaluation, documents and recording automation. Codex ran the checks. Candidate review and final submission remain outstanding.

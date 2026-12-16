@@ -1,8 +1,8 @@
 {
   "model": "Rules",
   "prompt": "v1",
-  "utc": "Wed Dec 16 15:54:00 2026",
-  "sha256": "6380305c5575a2d097a2d15b088e6ef12ffcc7669ff1c934b7f9d40f29fa0c1a",
+  "utc": "Wed Dec 16 16:19:18 2026",
+  "sha256": "eed3ec650a1d4d297a46f263687fcb1ac5165f835390f9db8f2f156ab6ab06e4",
   "summary": {
     "n": 25,
     "composition": {
@@ -51,17 +51,46 @@
     },
     "macroF1": 95.48,
     "routes": 93.55,
-    "fields": 93.33,
+    "fields": 94.64,
     "unknown": 100.0,
     "perField": {
       "service": 93.33,
+      "budget": 100.0,
       "timeline": 87.5,
-      "budget": 100.0
+      "intent": 93.75,
+      "authority": 100.0,
+      "company": 100.0,
+      "location": 100.0
     },
-    "mean": 792.38,
-    "median": 717.76,
-    "p95": 1266.09,
+    "knownCount": 56,
+    "unknownCount": 119,
+    "eventCount": 31,
+    "reliability": [
+      {
+        "band": "low",
+        "n": 8,
+        "accuracy": 100.0,
+        "meanConfidence": 0.443
+      },
+      {
+        "band": "medium",
+        "n": 8,
+        "accuracy": 100.0,
+        "meanConfidence": 0.76
+      },
+      {
+        "band": "high",
+        "n": 9,
+        "accuracy": 88.89,
+        "meanConfidence": 0.968
+      }
+    ],
+    "mean": 59.69,
+    "median": 54.42,
+    "p95": 69.18,
+    "modelFields": 0,
     "tokens": 0,
+    "supported": 0.0,
     "cost": "Local inference \u2022 electricity unmetered",
     "duplicate": 100.0,
     "idempotent": null,
@@ -85,15 +114,33 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true,
+        "company": true,
+        "location": true
+      },
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false,
+        "company": false,
+        "location": false
       },
       "unknown": [],
       "fields": {
         "service": "website",
         "budget": "\u20b9300000",
-        "timeline": "this week"
+        "timeline": "this week",
+        "intent": "need",
+        "authority": "founder",
+        "company": "north",
+        "location": "delhi"
       },
-      "ms": 1295.51,
+      "ms": 151.71,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -115,15 +162,33 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true,
+        "location": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false,
+        "location": false
+      },
+      "unknown": [
+        true
+      ],
       "fields": {
         "service": "app",
         "budget": "\u00a38000",
-        "timeline": "next month"
+        "timeline": "next month",
+        "intent": "build",
+        "authority": "owner",
+        "company": "",
+        "location": "goa"
       },
-      "ms": 669.77,
+      "ms": 50.89,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -145,15 +210,32 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false
+      },
+      "unknown": [
+        true,
+        true
+      ],
       "fields": {
         "service": "portal",
         "budget": "\u20ac6000",
-        "timeline": "30 days"
+        "timeline": "30 days",
+        "intent": "looking for",
+        "authority": "director",
+        "company": "",
+        "location": ""
       },
-      "ms": 652.71,
+      "ms": 57.88,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -175,15 +257,32 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false
+      },
+      "unknown": [
+        true,
+        true
+      ],
       "fields": {
         "service": "api",
         "budget": "$3000",
-        "timeline": "two weeks"
+        "timeline": "two weeks",
+        "intent": "need",
+        "authority": "founder",
+        "company": "",
+        "location": ""
       },
-      "ms": 1112.78,
+      "ms": 55.72,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -203,18 +302,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "crm",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "quote",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 628.88,
+      "ms": 54.06,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -235,17 +347,31 @@
       ],
       "known": {
         "service": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "timeline": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true
       ],
       "fields": {
         "service": "app",
         "budget": "",
-        "timeline": "next quarter"
+        "timeline": "next quarter",
+        "intent": "want",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 642.79,
+      "ms": 52.4,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -268,15 +394,32 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false
+      },
+      "unknown": [
+        true,
+        true
+      ],
       "fields": {
         "service": "automation",
         "budget": "$3000",
-        "timeline": "asap"
+        "timeline": "asap",
+        "intent": "need",
+        "authority": "founder",
+        "company": "",
+        "location": ""
       },
-      "ms": 805.2,
+      "ms": 69.18,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -296,18 +439,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "api",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 908.42,
+      "ms": 62.92,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -326,8 +482,16 @@
       "routes": [
         true
       ],
-      "known": {},
+      "known": {
+        "intent": true
+      },
+      "supported": {
+        "intent": false
+      },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -335,9 +499,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 774.13,
+      "ms": 55.37,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -357,7 +526,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -365,9 +539,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 717.75,
+      "ms": 54.42,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -387,7 +566,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -395,9 +579,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 715.62,
+      "ms": 53.27,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -417,7 +606,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -425,9 +619,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 635.81,
+      "ms": 50.76,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -447,7 +646,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -455,9 +659,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 717.76,
+      "ms": 50.6,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -477,7 +686,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -485,9 +699,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 640.65,
+      "ms": 52.75,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -508,18 +727,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "crm",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 1266.09,
+      "ms": 64.37,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": true,
@@ -540,18 +772,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "website",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 754.25,
+      "ms": 60.27,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": true,
@@ -572,18 +817,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "api",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 765.25,
+      "ms": 62.98,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": true,
@@ -603,7 +861,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -611,9 +874,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 665.66,
+      "ms": 49.24,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -633,7 +901,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -641,9 +914,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 619.44,
+      "ms": 49.61,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -663,7 +941,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -671,9 +954,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 833.99,
+      "ms": 49.48,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -693,7 +981,12 @@
         true
       ],
       "known": {},
+      "supported": {},
       "unknown": [
+        true,
+        true,
+        true,
+        true,
         true,
         true,
         true
@@ -701,9 +994,14 @@
       "fields": {
         "service": "",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 608.22,
+      "ms": 54.35,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -724,18 +1022,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "crm",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 882.91,
+      "ms": 66.2,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -757,15 +1068,32 @@
       "known": {
         "service": true,
         "budget": true,
-        "timeline": false
+        "timeline": false,
+        "intent": false,
+        "authority": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false
+      },
+      "unknown": [
+        true,
+        true
+      ],
       "fields": {
         "service": "website",
         "budget": "2 lakh",
-        "timeline": ""
+        "timeline": "",
+        "intent": "",
+        "authority": "owner",
+        "company": "",
+        "location": ""
       },
-      "ms": 684.39,
+      "ms": 55.09,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -787,15 +1115,32 @@
       "known": {
         "service": false,
         "budget": true,
-        "timeline": true
+        "timeline": true,
+        "intent": true,
+        "authority": true
       },
-      "unknown": [],
+      "supported": {
+        "service": false,
+        "budget": false,
+        "timeline": false,
+        "intent": false,
+        "authority": false
+      },
+      "unknown": [
+        true,
+        true
+      ],
       "fields": {
         "service": "",
         "budget": "$4000",
-        "timeline": "asap"
+        "timeline": "asap",
+        "intent": "need",
+        "authority": "founder",
+        "company": "",
+        "location": ""
       },
-      "ms": 970.07,
+      "ms": 54.08,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,
@@ -815,18 +1160,31 @@
         true
       ],
       "known": {
-        "service": true
+        "service": true,
+        "intent": true
+      },
+      "supported": {
+        "service": false,
+        "intent": false
       },
       "unknown": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "fields": {
         "service": "dashboard",
         "budget": "",
-        "timeline": ""
+        "timeline": "",
+        "intent": "need",
+        "authority": "",
+        "company": "",
+        "location": ""
       },
-      "ms": 841.43,
+      "ms": 54.53,
+      "modelFields": 0,
       "tokens": 0,
       "fallback": false,
       "duplicate": null,

@@ -74,7 +74,7 @@ for i, (a, b) in enumerate(
         ("Webhook intake", "Validate • normalise • event ledger"),
         ("Identity and consent", "Match email, phone or handle"),
         ("Qualification", "Ollama → schema → quotes or offline rules"),
-        ("SQLite CRM", "Evidence • score • confidence • history"),
+        ("SQLite or PostgreSQL", "Evidence • score • confidence • history"),
         ("Routing policy", "Check status and outreach limits"),
     ]
 ):
@@ -107,7 +107,7 @@ box(
     100,
     953,
     800,
-    "Local traces and reviewer feedback",
+    "Local traces • OTLP export • reviewer feedback",
     "Policy • latency • tokens • corrections → future evaluation",
 )
 arrow("M871 887V952")
@@ -152,11 +152,11 @@ for i, name in enumerate(names):
         css += (
             "body{font-size:14px}td,th{font-size:13px;padding:6px}h2{margin:13px 0 4px}"
         )
-    if i in (0,4,8): css+="body{font-size:13.5px;line-height:1.36}td,th{font-size:13px;padding:5px}h2{margin:11px 0 4px}h1{margin:16px 0 10px}footer{margin-top:12px}"
+    if i in (0, 4, 8):
+        css += "body{font-size:13.5px;line-height:1.36}td,th{font-size:13px;padding:5px}h2{margin:11px 0 4px}h1{margin:16px 0 10px}footer{margin-top:12px}"
     Path(".tmp/" + key + ".html").write_text(
         '<meta charset="utf-8"><style>'
         + css
         + "</style>"
         + "".join("<section>" + p + "</section>" for p in pages)
     )
-

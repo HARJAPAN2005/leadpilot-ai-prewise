@@ -84,7 +84,7 @@ async function say(t) {
       document.body.append(cap);
     }
     cap.style.cssText =
-      "position:fixed;bottom:0;left:0;width:100%;background:#102735;color:white;font:23px/1.4 Segoe UI;text-align:center;padding:21px 45px;border-top:4px solid #39bca5;pointer-events:none";
+      "position:fixed;z-index:100;bottom:0;left:0;width:100%;background:#102735;color:white;font:23px/1.4 Segoe UI;text-align:center;padding:21px 45px;border-top:4px solid #39bca5;pointer-events:none";
     cap.textContent = t;
   }, t);
   await p.waitForTimeout(8300);
@@ -232,6 +232,8 @@ try {
     "The audit trail records policy decisions, model settings and timing. Failed events can be replayed from recovery.",
   );
   await click("Evaluation");
+  await click("Refresh");
+  await see("Workspace updated");
   await see("Workflow benchmark");
   await see("offline-v2");
   await shot("evaluation");

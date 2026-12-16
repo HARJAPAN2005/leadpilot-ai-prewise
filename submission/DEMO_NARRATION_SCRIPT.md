@@ -46,12 +46,12 @@ Corrections are exportable for later evaluation. A single correction cannot rewr
 
 The audit trail records policy decisions, model settings and timing. Failed events can be replayed from recovery.
 
-The benchmark reads saved runs. It separates classification from event routing and checks known fields.
+The benchmark covers 63 cases and seven evidence fields. Compare the direct model contribution with final accuracy.
 
 Look at Hot recall first. A missed sale can be more costly than an extra review.
 
 These are small synthetic samples. A production pilot needs independent labels and measured conversion.
 
-FastAPI controls actions and SQLite commits them together. A configured local model can supply quoted evidence.
+FastAPI controls actions. SQLite and PostgreSQL both passed the workflow tests, including STOP during inference.
 
-Next steps include verified channel identities, real calendar permissions and calibration against customer outcomes.
+Signed Instagram intake and Google Meet are opt-in. Both need verification with real provider accounts before launch.
