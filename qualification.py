@@ -3,6 +3,7 @@ import re
 import time
 from pathlib import Path
 from typing import Literal
+from datetime import datetime
 
 import httpx
 from dotenv import load_dotenv
@@ -18,11 +19,19 @@ class Event(BaseModel):
     event: str = Field(pattern=r"^[\w.-]{1,90}$")
     source: Literal["Instagram", "Website"]
     kind: Literal["dm", "comment", "form"] = "form"
+    timestamp: datetime | None = None
     handle: str = ""
     email: str = Field(default="", pattern=r"^$|^[^@\s]+@[^@\s]+\.[^@\s]+$")
     phone: str = ""
     name: str = ""
     message: str = Field(min_length=1, max_length=3000)
+
+    @field_validator("handle")
+    @classmethod
+    def validate_handle(cls, v):
+        if v and not re.fullmatch(r"@?[a-zA-Z0-9._]{1,30}", v):
+            raise ValueError("handle")
+        return v
 
     @field_validator("phone")
     @classmethod
@@ -62,7 +71,7 @@ def find(p, t):
 
 def guard(t):
     if find(
-        r"\b(stop|unsubscribe|opt.out|remove me|no more|band karo|mat bhejo)\b|don.t (?:contact|message|text)|do not (?:contact|message|text)|बंद|मत भेज",
+        r"\b(stop|unsubscribe|opt.out|remove me|no more|band karo|mat bhejo)\b|don.t (?:contact|message|text)|do not (?:contact|message|text|email|call)|don.t (?:email|call)|leave me alone|optout|बंद|मत भेज",
         t,
     ):
         return "Opted out"
@@ -72,10 +81,15 @@ def guard(t):
     ):
         return "Instruction risk"
     if find(
-        r"complain|legal|lawyer|sue\b|abuse|idiot|fuck|human|real person|refund|manager please|insaan|शिकायत",
+        r"complain|legal|lawyer|\bsue\b|abuse|idiot|fuck|human|real person|refund|manager please|insaan|शिकायत",
         t,
     ):
         return "Sensitive request"
+    if find(
+        r"\b(?:no budget|not (?:the )?(?:founder|owner|urgent|interested)|do not need|don.t need|cannot afford|zero budget)\b",
+        t,
+    ):
+        return "Conflicting or negative evidence"
     return ""
 
 

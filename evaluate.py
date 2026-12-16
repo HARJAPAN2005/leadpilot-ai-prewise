@@ -99,7 +99,10 @@ def run(v, split):
                     status=l["status"],
                     routes=[a["status"] == b for a, b in zip(leads, case["routes"])],
                     known=known,
-                    supported={k:ok and any(k in t.get("used",[]) for t in l["traces"]) for k,ok in known.items()},
+                    supported={
+                        k: ok and any(k in t.get("used", []) for t in l["traces"])
+                        for k, ok in known.items()
+                    },
                     unknown=unknown,
                     fields=fields,
                     ms=ms,
@@ -148,5 +151,3 @@ def run(v, split):
 if __name__ == "__main__":
     for v in ("v1", "v2"):
         run(v, sys.argv[1] if len(sys.argv) > 1 else "")
-
-

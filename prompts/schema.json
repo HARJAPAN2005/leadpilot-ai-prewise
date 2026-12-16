@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "maxLength": 100,
+      "title": "Service",
+      "type": "string"
+    },
+    "timeline": {
+      "maxLength": 100,
+      "title": "Timeline",
+      "type": "string"
+    },
+    "budget": {
+      "maxLength": 100,
+      "title": "Budget",
+      "type": "string"
+    },
+    "authority": {
+      "maxLength": 100,
+      "title": "Authority",
+      "type": "string"
+    },
+    "intent": {
+      "maxLength": 100,
+      "title": "Intent",
+      "type": "string"
+    },
+    "company": {
+      "maxLength": 100,
+      "title": "Company",
+      "type": "string"
+    },
+    "location": {
+      "maxLength": 100,
+      "title": "Location",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "timeline",
+    "budget",
+    "authority",
+    "intent",
+    "company",
+    "location"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

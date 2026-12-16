@@ -230,3 +230,36 @@ def test_api(monkeypatch):
 def test_score(d, total, label):
     s = q.score(d, True)
     assert s["total"] == total and s["label"] == label and 0 <= s["confidence"] <= 1
+
+
+@pytest.mark.parametrize(
+    "msg",
+    [
+        "I am not the owner. Need CRM $9000 urgent",
+        "No budget, want website urgent",
+        "not interested",
+    ],
+)
+def test_negation(msg):
+    l = w.process(event(msg))
+    assert l["status"] == "Human review" and not out(l)
+
+
+def test_only_webhook_key(monkeypatch):
+    monkeypatch.setenv("WEBHOOK_KEY", "synthetic")
+    client = TestClient(app)
+    assert client.post("/hooks/website", json=event().model_dump()).status_code == 401
+    assert (
+        client.post(
+            "/hooks/website", headers={"x-key": "synthetic"}, json=event().model_dump()
+        ).status_code
+        == 200
+    )
+
+
+def test_exhaust_calendar():
+    with w.db() as c:
+        for i in range(35):
+            w.save(c, {"id": str(i)})
+            c.execute("insert into meetings values(?,?)", (w.slots(c, 1)[0], str(i)))
+        assert len(w.slots(c, 1)) == 2

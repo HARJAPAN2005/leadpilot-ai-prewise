@@ -60,6 +60,7 @@ def db(queue=False):
                 "CREATE TABLE IF NOT EXISTS errors(id TEXT PRIMARY KEY, payload TEXT, info TEXT)"
             )
         else:
+            c.execute("PRAGMA foreign_keys=ON")
             c.executescript(Path("schema.sql").read_text())
         c.execute("BEGIN IMMEDIATE")
         yield c
@@ -90,7 +91,7 @@ def slots(c, now):
     used = {r[0] for r in c.execute("select slot from meetings")}
     return [
         s
-        for i in range(1, 31)
+        for i in range(1, len(used) + 3)
         for s in [time.strftime("%Y-%m-%d 10:00 UTC", time.gmtime(now + i * DAY))]
         if s not in used
     ][:2]
@@ -226,7 +227,14 @@ def transaction(e, now, target, trace):
         if e.source not in l["sources"]:
             l["sources"].append(e.source)
         l["messages"].append(
-            dict(at=now, direction="in", text=e.message, source=e.source, kind=e.kind)
+            dict(
+                at=now,
+                direction="in",
+                text=e.message,
+                source=e.source,
+                kind=e.kind,
+                sent=e.timestamp.isoformat() if e.timestamp else None,
+            )
         )
         if not conflict:
             l["contact"].update(
@@ -264,12 +272,23 @@ def transaction(e, now, target, trace):
                 time.perf_counter() - trace["start"], 3
             )
         trace.update(
+            signals=l["points"],
+            confidence=l["confidence"],
+            source=e.source,
+            at=now,
             status=l["status"],
             score=l["total"],
             policy=l["review"] or "Cap check / routing",
             ms=round((time.perf_counter() - trace.pop("start")) * 1000, 2),
         )
         l["traces"].append(trace.copy())
+        if l["status"] == "Human review":
+            l["handover"] = dict(
+                at=now,
+                reason=l["review"],
+                next="Verify identity and evidence before responding",
+                owner=l["owner"],
+            )
         save(c, l)
         if not conflict:
             for i in ids:

@@ -1,0 +1,23 @@
+Subject: AI Engineer (AI Workflows) assignment | Harjapan Singh Bhatia
+
+Dear Prewise Hiring Team,
+
+Please find my LeadPilot AI submission for the Agentic AI Lead Automation assignment.
+
+Repository and setup
+https://github.com/HARJAPAN2005/leadpilot-ai-prewise
+
+Captioned demo
+https://github.com/HARJAPAN2005/leadpilot-ai-prewise/blob/main/submission/06_DEMO_VIDEO.mp4
+
+Documents and evaluation
+https://github.com/HARJAPAN2005/leadpilot-ai-prewise/tree/main/submission
+
+The demo uses synthetic enquiries and simulated messaging and calendar bookings. The evaluation includes local Ollama inference. OpenAI Codex provided extensive assistance with design, implementation, tests, evaluation, documentation and recording, as described in the README.
+
+Thank you for your time. I look forward to discussing the workflow and its trade-offs.
+
+Regards,
+Harjapan Singh Bhatia
+B.Tech CSE (Data Science)
+Punjab Engineering College, Chandigarh

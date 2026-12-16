@@ -137,7 +137,7 @@ function details(l: any) {
  <div class="grid"><div><section><h2>Conversation</h2>${l.messages.map((m) => `<div class="bubble ${m.direction}"><small>${m.source || "Pilot · simulated"} · ${date(m.at)}</small><br>${esc(m.text)}</div>`).join("")}
  <form id="reply"><label>Simulate reply<input required name="message" placeholder="Type a reply"></label><div class="tools"><button class="primary">Send reply</button>${l.status == "Booking pending" ? btn("Slot 1", "slot1") + btn("Slot 2", "slot2") : ""}${btn("Opt out", "stop")}${last?.id === l.id ? btn("Replay event", "duplicate") : ""}</div></form></section>
  <section><h2>Reviewer desk</h2><p>${esc(l.review)} ${review(l) ? "• Verify the conversation before resolving. Automation paused." : ""}</p>${l.status == "Human review" ? btn("Accept", "Accepted", "primary") : l.status == "Accepted" ? btn("Resolve", "Closed", "primary") : ["Closed", "Parked"].includes(l.status) ? btn("Reopen", "New") : ""}
- <form id="correct"><label>Corrected outcome<select name="label">${options(["Hot", "Warm", "Cold"])}</select></label><label>Field corrections and outcome<input name="note" required></label><button>Save feedback</button></form>${l.feedback.length ? json(l.feedback) : ""}${l.recovered ? json(l.recovered) : ""}</section></div>
+ <form id="correct"><label>Corrected outcome<select name="label">${options(["Hot", "Warm", "Cold"])}</select></label><label>Correct a field (optional)<select name="field"><option>service</option><option>budget</option><option>timeline</option><option>authority</option><option>company</option><option>location</option></select><input placeholder="Correct value" name="value"></label><label>Field corrections and outcome<input name="note" required></label><button>Save feedback</button></form>${l.feedback.length ? json(l.feedback) : ""}${l.recovered ? json(l.recovered) : ""}</section></div>
  <div><section><h2>Score breakdown · ${l.total}/100</h2><p>${l.reason}</p>${entries(l.points)}<hr><b>${Math.round(l.confidence * 100)}% confidence</b><p>Based on service fit, contact and evidence completeness.</p>Missing · ${l.missing.join(", ") || "None"}</section><section><h2>Qualification</h2>${entries({ ...l.contact, ...l.fields })}<hr>${l.due ? "Reminder · " + date(l.due) : ""}${esc(l.meeting)}<details><summary>Activity history</summary>${l.history.map(([t, s]) => date(t) + " · " + s).join("<br>")}</details><details><summary>Audit traces</summary>${json(l.traces)}</details></section></div></div>`;
 }
 function render() {
@@ -294,7 +294,11 @@ document.onsubmit = async (e: any) => {
   button.textContent = "Processing…";
   try {
     if (form.id == "correct")
-      await api("/review/" + id, { action: "Correct", ...data });
+      await api("/review/" + id, {
+        action: "Correct",
+        corrections: data.value ? { [data.field]: data.value } : {},
+        ...data,
+      });
     else {
       data.event = crypto.randomUUID();
       if (id) data.source = leads.find((l) => l.id == id).sources.at(-1);

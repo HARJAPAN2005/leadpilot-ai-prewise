@@ -45,6 +45,8 @@ def webhook(request: Request):
     key = os.getenv("WEBHOOK_KEY")
     if key and secrets.compare_digest(request.headers.get("x-key", ""), key):
         return
+    if key and not os.getenv("ADMIN_KEY"):
+        raise HTTPException(401)
     admin(request)
 
 
@@ -103,6 +105,10 @@ def recover(ref: str):
 class Decision(BaseModel):
     action: Literal["Accepted", "Closed", "New", "Correct"]
     label: Literal["Hot", "Warm", "Cold"] = "Cold"
+    corrections: dict[
+        Literal["budget", "service", "timeline", "authority", "company", "location"],
+        str,
+    ] = {}
     note: str = Field(default="", max_length=400)
 
 
@@ -119,6 +125,7 @@ def review(id: str, d: Decision):
                     original=l["label"],
                     fields=l["fields"],
                     at=l["updated"],
+                    corrections=d.corrections,
                     corrected=d.label,
                     note=d.note,
                 )
