@@ -43,6 +43,6 @@ jobs:
         run: |
           docker build -t leadpilot .
           docker run -d --name pilot-test -v pilot-test:/data -p 127.0.0.1:8140:8126 leadpilot
-          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8140/state -o /dev/null
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8140/state -o /dev/null
           docker exec pilot-test python seed.py
           curl -fsS http://127.0.0.1:8140/state | python -c 'import sys,json; assert len(json.load(sys.stdin)["leads"])==28'
